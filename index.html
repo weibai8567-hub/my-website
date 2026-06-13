@@ -3,109 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>远见出海 - 出海机会评估</title>
+  <title>远见出海 - 出海机会评估智能体</title>
   <style>
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      min-height: 100vh;
-      background: #edf2ef;
       color: #17231f;
+      background: #edf2ef;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       letter-spacing: 0;
     }
-    .page {
-      width: min(1180px, 100%);
-      margin: 0 auto;
-      padding: 38px 24px 60px;
-    }
-    .head {
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
-      align-items: end;
-      gap: 24px;
-      margin-bottom: 28px;
+      align-items: center;
+      gap: 18px;
+      min-height: 64px;
+      padding: 0 5vw;
+      border-bottom: 1px solid #dfe7e2;
+      background: rgba(251, 252, 251, .94);
+      backdrop-filter: blur(14px);
     }
-    .head h1 {
-      margin: 8px 0 0;
-      font-family: Georgia, "Songti SC", serif;
-      font-size: clamp(34px, 4vw, 56px);
-      font-weight: 500;
-      line-height: 1.05;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #176b5a;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 20px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-size: 12px;
+      color: #59645f;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
+      gap: 40px;
+      align-items: center;
+      padding: 62px 5vw 50px;
+      background: #fbfcfb;
     }
     .kicker {
       color: #176b5a;
       font-size: 12px;
       font-weight: 800;
     }
-    .head p {
+    h1 {
+      max-width: 680px;
+      margin: 14px 0 18px;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(42px, 5vw, 76px);
+      font-weight: 500;
+      line-height: 1;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 0;
+      color: #66716b;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 0;
+      background: #17231f;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .btn.secondary {
+      background: #dceee7;
+      color: #155b4c;
+    }
+    .hero-map {
+      overflow: hidden;
+      border: 1px solid #dce5e0;
+      background: #bee3e5;
+      box-shadow: 0 24px 70px rgba(28, 46, 39, .14);
+    }
+    .hero-map img {
+      width: 100%;
+      min-height: 330px;
+      display: block;
+      object-fit: cover;
+    }
+    .section {
+      padding: 66px 5vw;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      max-width: 680px;
+      margin: 0;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(34px, 4vw, 58px);
+      font-weight: 500;
+      line-height: 1.06;
+    }
+    .section-head p {
       max-width: 420px;
       margin: 0;
-      color: #68736d;
+      color: #6b7670;
       font-size: 13px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
-    .phones {
+    .phone-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(310px, 390px));
+      grid-template-columns: repeat(3, minmax(285px, 360px));
       justify-content: center;
-      gap: 34px;
+      gap: 28px;
       align-items: start;
+    }
+    .phone-block h3 {
+      margin: 14px 2px 6px;
+      font-size: 15px;
+    }
+    .phone-block > p {
+      margin: 0 2px;
+      color: #6d7771;
+      font-size: 12px;
+      line-height: 1.55;
     }
     .phone-shell {
       border: 8px solid #111419;
-      border-radius: 38px;
+      border-radius: 36px;
       background: #111419;
-      box-shadow: 0 28px 70px rgba(28, 46, 39, .18);
       overflow: hidden;
+      box-shadow: 0 24px 65px rgba(28, 46, 39, .16);
     }
     .screen {
-      height: 780px;
-      overflow-y: auto;
-      border-radius: 30px;
+      height: 690px;
+      overflow: hidden;
+      border-radius: 28px;
       background: #fbfcfb;
-      scrollbar-width: none;
     }
-    .screen::-webkit-scrollbar { display: none; }
+    .screen.scroll { overflow-y: auto; scrollbar-width: none; }
+    .screen.scroll::-webkit-scrollbar { display: none; }
     .status {
       height: 34px;
       display: flex;
       align-items: end;
       justify-content: space-between;
       padding: 0 18px 7px;
-      background: #fbfcfb;
       font-size: 11px;
       font-weight: 700;
+      background: #fbfcfb;
     }
     .island {
       position: sticky;
-      top: 8px;
-      z-index: 5;
+      top: 7px;
+      z-index: 3;
       width: 82px;
       height: 22px;
       margin: -28px auto 6px;
       border-radius: 18px;
       background: #090a0c;
     }
-    .mobile-pad { padding: 22px 18px 26px; }
-    .brand-row {
+    .pad { padding: 22px 18px 26px; }
+    .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #69736e;
+      gap: 12px;
+      color: #68736e;
       font-size: 11px;
     }
-    .brand-row b { color: #17231f; font-size: 15px; }
+    .row b { color: #17231f; font-size: 15px; }
     .progress {
       height: 5px;
       margin: 18px 0 24px;
-      background: #dde4e0;
+      background: #dfe6e2;
       overflow: hidden;
     }
     .progress i {
       display: block;
       height: 100%;
-      width: 50%;
       background: #176b5a;
     }
     .eyebrow {
@@ -113,28 +226,37 @@
       font-size: 11px;
       font-weight: 800;
     }
-    h2 {
-      margin: 10px 0 10px;
+    .screen h2 {
+      margin: 9px 0 10px;
       font-family: Georgia, "Songti SC", serif;
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 500;
       line-height: 1.08;
     }
     .hint {
-      margin: 0 0 20px;
-      color: #727c76;
-      font-size: 13px;
+      margin: 0 0 18px;
+      color: #727d77;
+      font-size: 12px;
       line-height: 1.6;
     }
+    .field, .option, .country, .risk, .service, .mini-card {
+      padding: 13px;
+      margin-top: 10px;
+      border: 1px solid #e1e7e3;
+      background: #fff;
+    }
+    .field {
+      display: flex;
+      justify-content: space-between;
+      color: #4d5a54;
+      font-size: 12px;
+    }
+    .field span:last-child { color: #8a948e; }
     .option {
-      min-height: 72px;
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 10px;
-      border: 1px solid #dfe5e2;
-      background: #fff;
-      padding: 13px;
+      min-height: 68px;
     }
     .option.on {
       border-color: #176b5a;
@@ -151,20 +273,14 @@
       color: #176b5a;
       font-family: Georgia, serif;
     }
-    .option b { display: block; margin-bottom: 3px; font-size: 13px; }
-    .option small { color: #747e78; font-size: 11px; line-height: 1.45; }
-    .button {
-      width: 100%;
-      min-height: 48px;
-      margin-top: 18px;
-      border: 0;
-      background: #17231f;
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
+    .option b, .country b, .risk b, .service b { font-size: 12px; }
+    .option small, .country p, .risk p, .service p {
+      color: #747e78;
+      font-size: 10.5px;
+      line-height: 1.5;
     }
     .upload {
-      min-height: 138px;
+      min-height: 146px;
       display: grid;
       place-items: center;
       margin: 18px 0;
@@ -185,19 +301,39 @@
       color: #176b5a;
       font-size: 25px;
     }
+    .button {
+      width: 100%;
+      min-height: 47px;
+      margin-top: 16px;
+      border: 0;
+      background: #17231f;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .button.green { background: #176b5a; }
+    .button.light { background: #dceee7; color: #155b4c; }
+    .spinner {
+      width: 58px;
+      height: 58px;
+      margin: 42px auto 22px;
+      border: 6px solid #dceee7;
+      border-top-color: #176b5a;
+      border-radius: 50%;
+    }
     .map-card {
       position: relative;
-      margin: 18px -18px 18px;
       height: 220px;
+      margin: 18px -18px 18px;
       overflow: hidden;
       background: #bbe3e6;
     }
     .map-card img {
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
       object-position: 55% center;
-      display: block;
     }
     .map-label {
       position: absolute;
@@ -213,7 +349,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin: 12px 0;
     }
     .score {
       padding: 16px;
@@ -226,36 +362,9 @@
       display: block;
       margin-top: 7px;
       font-family: Georgia, serif;
-      font-size: 42px;
+      font-size: 41px;
       line-height: .9;
     }
-    .country, .risk, .service {
-      padding: 14px;
-      margin-top: 10px;
-      background: #fff;
-      border: 1px solid #e1e7e3;
-    }
-    .country-top, .risk-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .country-top span { color: #176b5a; font-family: Georgia, serif; font-size: 20px; }
-    .country.target .country-top span { color: #b77d12; }
-    .country p, .risk p, .service p {
-      margin: 7px 0 0;
-      color: #747e78;
-      font-size: 11px;
-      line-height: 1.55;
-    }
-    .risk { border-left: 4px solid #e68161; }
-    .service {
-      background: #d9d0f5;
-      border: 0;
-    }
-    .service b { font-size: 13px; }
     .blessing {
       margin-top: 10px;
       padding: 14px;
@@ -274,137 +383,268 @@
       font-size: 12px;
       line-height: 1.7;
     }
-    .threshold b { color: #3d3117; }
-    .caption {
-      margin-top: 14px;
-      text-align: center;
-      color: #56615b;
-      font-size: 13px;
+    .country-top, .risk-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
       font-weight: 800;
     }
-    @media (max-width: 820px) {
-      .page { padding: 28px 12px 42px; }
-      .head { display: block; padding: 0 8px; }
-      .head p { margin-top: 12px; }
-      .phones { grid-template-columns: 1fr; }
+    .country-top span { color: #176b5a; font-family: Georgia, serif; font-size: 19px; }
+    .country.target .country-top span { color: #b77d12; }
+    .risk { border-left: 4px solid #e68161; }
+    .service { background: #d9d0f5; border: 0; }
+    .poster {
+      aspect-ratio: 3 / 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      background: #fbfcfb;
+      border: 1px solid #dfe6e2;
+    }
+    .poster h3 {
+      margin: 0;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 30px;
+      line-height: 1.05;
+      font-weight: 500;
+    }
+    .poster .map-card { margin: 16px 0; height: 170px; }
+    .success {
+      min-height: 420px;
+      display: grid;
+      align-content: center;
+      text-align: center;
+    }
+    .check {
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: #176b5a;
+      color: #fff;
+      font-size: 34px;
+    }
+    .footer {
+      padding: 34px 5vw;
+      background: #17231f;
+      color: #dbe5e0;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer a { color: #9ed3bf; }
+    @media (max-width: 1060px) {
+      .hero, .section-head { display: block; }
+      .hero-map { margin-top: 28px; }
+      .section-head p { margin-top: 14px; }
+      .phone-grid { grid-template-columns: repeat(2, minmax(285px, 360px)); }
+    }
+    @media (max-width: 720px) {
+      .nav { padding: 0 18px; }
+      .nav-links { display: none; }
+      .hero, .section { padding: 42px 16px; }
+      .phone-grid { grid-template-columns: 1fr; }
       .phone-shell { width: min(390px, 100%); margin: 0 auto; }
-      .screen { height: 760px; }
+      .screen { height: 720px; }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header class="head">
-      <div>
-        <span class="kicker">手机版流程预览</span>
-        <h1>问卷界面 + 评估结果</h1>
-      </div>
-      <p>左侧展示用户填写问卷的手机体验，右侧展示提交评估后的结果页。正式版会把两者串成完整流程。</p>
-    </header>
+  <nav class="nav">
+    <div class="brand"><span class="mark">远</span>远见出海</div>
+    <div class="nav-links">
+      <a href="#login">登录</a>
+      <a href="#upload">上传</a>
+      <a href="#questions">问卷</a>
+      <a href="#analysis">分析</a>
+      <a href="#map">地图</a>
+      <a href="#report">报告</a>
+      <a href="#poster">评估图</a>
+      <a href="#booking">预约</a>
+      <a href="#success">成功</a>
+    </div>
+  </nav>
 
-    <section class="phones">
-      <div>
-        <div class="phone-shell">
-          <div class="screen">
-            <div class="status"><span>9:41</span><span>5G 100%</span></div>
-            <div class="island"></div>
-            <div class="mobile-pad">
-              <div class="brand-row"><b>远见出海</b><span>第 3 题 / 6</span></div>
-              <div class="progress"><i></i></div>
-              <span class="eyebrow">03 · 获客渠道</span>
-              <h2>你最想优先尝试哪种获客方式？</h2>
-              <p class="hint">如果还没判断，选择“不确定”，系统会结合产品推荐。</p>
-              <div class="upload">
-                <div>
-                  <span class="plus">＋</span>
-                  <b>已上传产品图片</b><br>
-                  <small>识别为：智能家居设备</small>
-                </div>
-              </div>
-              <div class="option on">
-                <span class="num">01</span>
-                <div><b>B2B 平台</b><small>阿里国际站、Made-in-China、Global Sources 等</small></div>
-              </div>
-              <div class="option">
-                <span class="num">02</span>
-                <div><b>TikTok / Instagram</b><small>用短视频、内容和私信找客户</small></div>
-              </div>
-              <div class="option">
-                <span class="num">03</span>
-                <div><b>海外展会</b><small>通过行业展会找进口商和经销商</small></div>
-              </div>
-              <div class="option">
-                <span class="num">04</span>
-                <div><b>代理 / 经销商</b><small>找当地合作方帮你铺渠道</small></div>
-              </div>
-              <div class="option">
-                <span class="num">?</span>
-                <div><b>不确定</b><small>希望先知道哪条路更适合我</small></div>
-              </div>
-              <button class="button">下一题</button>
-            </div>
+  <header class="hero">
+    <div>
+      <span class="kicker">出海机会评估智能体</span>
+      <h1>从“去哪找客户”开始，评估出海机会与当地法律风险。</h1>
+      <p>这是完整页面预览版。您可以在手机上查看登录、上传产品、获客问卷、全球机会地图、风险报告、评估图和预约咨询的全部界面。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#login">查看全部页面</a>
+        <a class="btn secondary" href="#report">直接看评估结果</a>
+      </div>
+    </div>
+    <div class="hero-map">
+      <img src="global-opportunity-map.png" alt="全球出海机会地图">
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>完整流程页面</h2>
+      <p>每个手机框代表真实产品中的一个页面。正式交互版会把这些页面串成用户可点击、可提交、可预约的完整链路。</p>
+    </div>
+
+    <div class="phone-grid">
+      <div class="phone-block" id="login">
+        <div class="phone-shell"><div class="screen">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>远见出海</b><span>安全登录</span></div>
+            <span class="eyebrow" style="display:block;margin-top:44px">01 · 手机验证</span>
+            <h2>先登录，保留您的评估结果。</h2>
+            <p class="hint">仅用于保存本次出海机会评估和预约咨询，不会展示在评估图中。</p>
+            <div class="field"><span>手机号</span><span>请输入</span></div>
+            <div class="field"><span>短信验证码</span><span>获取验证码</span></div>
+            <button class="button">登录并开始</button>
+            <p class="hint" style="margin-top:18px">登录后可上传产品图片，系统将识别品类并进入 6 题问卷。</p>
           </div>
-        </div>
-        <div class="caption">手机问卷界面</div>
+        </div></div>
+        <h3>1. 手机验证码登录</h3><p>用于保存评估和预约记录。</p>
       </div>
 
-      <div>
-        <div class="phone-shell">
-          <div class="screen">
-            <div class="status"><span>9:41</span><span>5G 100%</span></div>
-            <div class="island"></div>
-            <div class="mobile-pad">
-              <div class="brand-row"><b>评估结果</b><span>已生成</span></div>
-              <h2>你的海外客户机会地图</h2>
-              <p class="hint">根据产品图片、目标客户方向和获客卡点，系统推荐先从中东与东南亚测试。</p>
-              <div class="map-card">
-                <img src="global-opportunity-map.png" alt="全球出海机会地图">
-                <div class="map-label">客户目标市场 + 系统推荐市场</div>
-              </div>
-              <div class="score-grid">
-                <div class="score">
-                  <small>获客机会指数</small>
-                  <strong>84</strong>
-                </div>
-                <div class="score amber">
-                  <small>法律风险指数</small>
-                  <strong>62</strong>
-                </div>
-              </div>
-              <div class="blessing">
-                祝您把第一批海外客户稳稳找到。您的产品已经具备出海测试价值，只要先选对市场和渠道，再把目标市场的法律风险提前识别清楚，出海这一步可以走得更有底气。
-              </div>
-              <div class="threshold">
-                <b>分数说明：</b>获客机会指数 84 分，属于“高机会区间”（80-100），说明当前产品和获客方向值得优先推进；当地法律风险指数 62 分，属于“中风险区间”（40-69），代表可以继续推进，但建议在目标市场准入、税费成本、用工合规、代理/经销安排和数据合规等方面先做尽职调查。
-              </div>
-              <div class="country target">
-                <div class="country-top"><b>德国 · 你选择的市场</b><span>72</span></div>
-                <p>客户质量高，但前期认证、售后和资料准备要求较高。</p>
-              </div>
-              <div class="country">
-                <div class="country-top"><b>阿联酋 · 推荐 01</b><span>86</span></div>
-                <p>适合先找进口商、经销商和项目型客户，获客切入更清晰。</p>
-              </div>
-              <div class="country">
-                <div class="country-top"><b>新加坡 · 推荐 02</b><span>82</span></div>
-                <p>适合作为东南亚入口，用英文资料和 B2B 渠道先测试。</p>
-              </div>
-              <div class="risk">
-                <div class="risk-top"><b>主要当地法律风险</b><span>税费 / 劳工 / 准入</span></div>
-                <p>进入目标市场前，建议优先核查当地产品准入、进口税费、用工与劳工合规、代理/经销限制、售后责任和数据隐私要求，避免获客后因为合规成本或当地规则导致落地受阻。</p>
-              </div>
-              <div class="service">
-                <b>适合您的服务：目标市场尽职调查 + 获客路径诊断</b>
-                <p>由专业团队基于 AI 结果做尽职调查，给您一份目标客户、获客渠道、当地法律风险和落地优先级清单。</p>
-              </div>
-              <button class="button">生成评估图</button>
-              <button class="button" style="background:#176b5a">预约付费咨询</button>
-            </div>
+      <div class="phone-block" id="upload">
+        <div class="phone-shell"><div class="screen">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>产品识别</b><span>第 1 步</span></div>
+            <span class="eyebrow" style="display:block;margin-top:34px">上传产品图片</span>
+            <h2>让系统先看看您的产品。</h2>
+            <p class="hint">识别产品品类、用途和可能涉及的准入要求，减少手动填写。</p>
+            <div class="upload"><div><span class="plus">＋</span><b>上传产品图片</b><br><small>支持 JPG / PNG，建议使用清晰正面图</small></div></div>
+            <div class="mini-card"><b>识别示例</b><p>智能家居设备 · 家庭自动化 · 可能涉及电气安全、无线电、数据隐私。</p></div>
+            <button class="button">确认产品并继续</button>
           </div>
-        </div>
-        <div class="caption">评估后手机结果页</div>
+        </div></div>
+        <h3>2. 上传产品图片</h3><p>降低问卷门槛，先从产品识别开始。</p>
       </div>
-    </section>
-  </main>
+
+      <div class="phone-block" id="questions">
+        <div class="phone-shell"><div class="screen">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>获客问卷</b><span>第 3 题 / 6</span></div>
+            <div class="progress"><i style="width:50%"></i></div>
+            <span class="eyebrow">03 · 获客渠道</span>
+            <h2>您最想优先尝试哪种获客方式？</h2>
+            <p class="hint">如果还没判断，选择“不确定”，系统会结合产品推荐。</p>
+            <div class="option on"><span class="num">01</span><div><b>B2B 平台</b><br><small>阿里国际站、Made-in-China、Global Sources 等</small></div></div>
+            <div class="option"><span class="num">02</span><div><b>TikTok / Instagram</b><br><small>用短视频、内容和私信找客户</small></div></div>
+            <div class="option"><span class="num">03</span><div><b>海外展会</b><br><small>找进口商和经销商</small></div></div>
+            <div class="option"><span class="num">?</span><div><b>不确定</b><br><small>希望先知道哪条路更适合我</small></div></div>
+            <button class="button">下一题</button>
+          </div>
+        </div></div>
+        <h3>3. 6 题精简问卷</h3><p>围绕“去哪找客户、怎么获客”设计。</p>
+      </div>
+
+      <div class="phone-block" id="analysis">
+        <div class="phone-shell"><div class="screen">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>智能分析</b><span>约 20 秒</span></div>
+            <div class="spinner"></div>
+            <h2 style="text-align:center">正在生成您的出海机会评估。</h2>
+            <p class="hint" style="text-align:center">系统正在结合产品图片、获客卡点、目标市场和当地法律风险生成结果。</p>
+            <div class="mini-card"><b>正在分析</b><p>目标客户画像、获客渠道、替代市场、税费与劳工风险、产品准入、代理经销限制。</p></div>
+          </div>
+        </div></div>
+        <h3>4. 分析中页面</h3><p>让等待过程更有确定感。</p>
+      </div>
+
+      <div class="phone-block" id="map">
+        <div class="phone-shell"><div class="screen scroll">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>机会地图</b><span>已生成</span></div>
+            <h2>您的海外客户机会地图</h2>
+            <p class="hint">根据产品图片、目标客户方向和获客卡点，系统推荐先从中东与东南亚测试。</p>
+            <div class="map-card"><img src="global-opportunity-map.png" alt="全球出海机会地图"><div class="map-label">客户目标市场 + 系统推荐市场</div></div>
+            <div class="country target"><div class="country-top"><b>德国 · 您选择的市场</b><span>72</span></div><p>客户质量高，但前期认证、售后和资料准备要求较高。</p></div>
+            <div class="country"><div class="country-top"><b>阿联酋 · 推荐 01</b><span>86</span></div><p>适合先找进口商、经销商和项目型客户，获客切入更清晰。</p></div>
+            <div class="country"><div class="country-top"><b>新加坡 · 推荐 02</b><span>82</span></div><p>适合作为东南亚入口，用英文资料和 B2B 渠道先测试。</p></div>
+          </div>
+        </div></div>
+        <h3>5. 全球机会地图</h3><p>展示目标市场和系统推荐市场。</p>
+      </div>
+
+      <div class="phone-block" id="report">
+        <div class="phone-shell"><div class="screen scroll">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>评估结果</b><span>中风险</span></div>
+            <h2>机会不错，但要先看清当地规则。</h2>
+            <div class="score-grid"><div class="score"><small>获客机会指数</small><strong>84</strong></div><div class="score amber"><small>当地法律风险指数</small><strong>62</strong></div></div>
+            <div class="blessing">祝您把第一批海外客户稳稳找到。您的产品已经具备出海测试价值，只要先选对市场和渠道，再把目标市场的法律风险提前识别清楚，出海这一步可以走得更有底气。</div>
+            <div class="threshold"><b>分数说明：</b>获客机会指数 84 分，属于“高机会区间”（80-100）；当地法律风险指数 62 分，属于“中风险区间”（40-69），建议在目标市场准入、税费成本、用工合规、代理/经销安排和数据合规等方面先做尽职调查。</div>
+            <div class="risk"><div class="risk-top"><b>主要当地法律风险</b><span>税费 / 劳工 / 准入</span></div><p>进入目标市场前，建议优先核查当地产品准入、进口税费、用工与劳工合规、代理/经销限制、售后责任和数据隐私要求。</p></div>
+            <div class="service"><b>适合您的服务：目标市场尽职调查 + 获客路径诊断</b><p>由专业团队基于 AI 结果做尽职调查，给您一份目标客户、获客渠道、当地法律风险和落地优先级清单。</p></div>
+          </div>
+        </div></div>
+        <h3>6. 评估结果页</h3><p>既给信心，也提示当地法律风险。</p>
+      </div>
+
+      <div class="phone-block" id="poster">
+        <div class="phone-shell"><div class="screen scroll">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>评估图</b><span>可保存</span></div>
+            <div class="poster">
+              <div><span class="eyebrow">远见出海</span><h3>我的出海机会评估图</h3></div>
+              <div class="map-card"><img src="global-opportunity-map.png" alt="全球出海机会地图"></div>
+              <div class="score-grid"><div class="score"><small>机会</small><strong>84</strong></div><div class="score amber"><small>风险</small><strong>62</strong></div></div>
+              <p class="hint">推荐先测试阿联酋、新加坡，并对当地税费、用工和产品准入做尽职调查。</p>
+            </div>
+            <button class="button">下载评估图</button>
+          </div>
+        </div></div>
+        <h3>7. 生成评估图</h3><p>用于保存、内部讨论或转发。</p>
+      </div>
+
+      <div class="phone-block" id="booking">
+        <div class="phone-shell"><div class="screen scroll">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad">
+            <div class="row"><b>预约咨询</b><span>尽职调查</span></div>
+            <h2>预约目标市场尽职调查。</h2>
+            <p class="hint">留下联系方式，选择线上或线下咨询，并支付预约费用。</p>
+            <div class="field"><span>姓名</span><span>请输入</span></div>
+            <div class="field"><span>微信号</span><span>请输入</span></div>
+            <div class="field"><span>联系电话</span><span>请输入</span></div>
+            <div class="option on"><span class="num">✓</span><div><b>线上视频咨询</b><br><small>适合快速复核评估结果</small></div></div>
+            <div class="option"><span class="num">所</span><div><b>到所面谈</b><br><small>适合准备合同或落地方案</small></div></div>
+            <div class="field"><span>60 分钟套餐</span><span>¥999</span></div>
+            <div class="field"><span>预约时间</span><span>选择日期</span></div>
+            <button class="button green">微信 / 支付宝支付</button>
+          </div>
+        </div></div>
+        <h3>8. 付费预约页</h3><p>收集姓名、微信、电话和咨询方式。</p>
+      </div>
+
+      <div class="phone-block" id="success">
+        <div class="phone-shell"><div class="screen">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div><div class="island"></div>
+          <div class="pad success">
+            <span class="check">✓</span>
+            <h2>预约成功</h2>
+            <p class="hint">我们已收到您的评估结果和咨询预约。顾问会根据您的目标市场、获客方向和当地法律风险提前准备。</p>
+            <div class="mini-card"><b>咨询内容</b><p>目标市场尽职调查 · 获客路径诊断 · 当地税费、劳工、准入与代理风险提示。</p></div>
+            <button class="button">查看预约详情</button>
+            <button class="button light">返回首页</button>
+          </div>
+        </div></div>
+        <h3>9. 预约成功页</h3><p>给客户明确的完成反馈。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <b>说明：</b>当前为静态展示版，适合手机测试页面视觉、文案和流程。正式智能体版本需要接入后端、图片识别、评估生成、线索保存和支付接口。
+    <br>GitHub 仓库：<a href="https://github.com/weibai8567-hub/my-website">weibai8567-hub/my-website</a>
+  </footer>
 </body>
 </html>
